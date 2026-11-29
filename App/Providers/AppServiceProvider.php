@@ -30,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
         $this->configureScramble();
     }
 
+    /**
+     * Configure API and login rate limiters.
+     */
     private function configureRateLimiting(): void
     {
         RateLimiter::for('api', function (Request $request) {
@@ -47,6 +50,9 @@ class AppServiceProvider extends ServiceProvider
         });
     }
 
+    /**
+     * Configure Scramble documentation access and Bearer authentication scheme.
+     */
     private function configureScramble(): void
     {
         Gate::define('viewApiDocs', function (?object $user = null): bool {

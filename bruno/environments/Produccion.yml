@@ -1,4 +1,5 @@
 name: Produccion
 variables:
   - name: api_token
-    value: 3|sSNyt667lqOmfzoAr33a3iviGufu54EAOCDHfH1B55fa0494
+    value: ""
+    description: ""

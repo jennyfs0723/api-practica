@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/departamentos
+  url: https://api-colombia.com/api/v1/Department/
   auth: inherit
 
 settings:
