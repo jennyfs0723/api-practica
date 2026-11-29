@@ -1,5 +1,6 @@
 name: Produccion
 variables:
+  - name: baseUrl
+    value: https://api-practica-production-298b2712.up.railway.app
   - name: api_token
     value: ""
-    description: ""

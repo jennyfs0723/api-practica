@@ -30,6 +30,14 @@ class PrendaController extends Controller
             $query->where('nombre', 'like', '%' . $request->string('buscar') . '%');
         }
 
+        if ($request->filled('precio_min')) {
+            $query->where('precio', '>=', (float) $request->input('precio_min'));
+        }
+
+        if ($request->filled('precio_max')) {
+            $query->where('precio', '<=', (float) $request->input('precio_max'));
+        }
+
         $perPage = min(max($request->integer('per_page', 15), 1), 100);
         $prendas = $query->latest()->paginate($perPage);
 

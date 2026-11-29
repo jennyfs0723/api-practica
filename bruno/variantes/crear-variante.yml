@@ -1,16 +1,21 @@
 info:
   name: crear-variante
   type: http
-  seq: 1
+  seq: 5
 
 http:
   method: POST
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/variantes
+  url: "{{baseUrl}}/api/v1/variantes"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
   body:
     type: json
     data: |-
       {
-        "prenda": 2,
+        "prenda": 1,
         "talla": "L",
         "color": "Negro",
         "cantidad_disponible": 15

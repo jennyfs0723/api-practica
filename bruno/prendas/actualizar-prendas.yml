@@ -1,27 +1,25 @@
 info:
   name: actualizar-prendas
   type: http
-  seq: 3
+  seq: 5
 
 http:
   method: PUT
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/prendas/2?nombre=pantalon&marca=H&tipo=cuero&precio=280000
+  url: "{{baseUrl}}/api/v1/prendas/1"
   headers:
     - name: Accept
       value: application/json
-  params:
-    - name: nombre
-      value: pantalon
-      type: query
-    - name: marca
-      value: H
-      type: query
-    - name: tipo
-      value: cuero
-      type: query
-    - name: precio
-      value: "280000"
-      type: query
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Chaqueta Cuero Edición Especial",
+        "marca": "Zara",
+        "tipo": "Chaqueta",
+        "precio": 350000
+      }
   auth:
     type: bearer
     token: "{{api_token}}"

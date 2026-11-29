@@ -5,8 +5,11 @@ info:
 
 http:
   method: GET
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/sin-token
-  auth: inherit
+  url: "{{baseUrl}}/api/v1/me"
+  headers:
+    - name: Accept
+      value: application/json
+  auth: none
 
 settings:
   encodeUrl: true

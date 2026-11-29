@@ -34,6 +34,14 @@ class VarianteController extends Controller
             $query->where('prenda', $request->integer('prenda'));
         }
 
+        if ($request->has('disponible') && $request->input('disponible') !== null && $request->input('disponible') !== '') {
+            if ($request->boolean('disponible')) {
+                $query->where('cantidad_disponible', '>', 0);
+            } else {
+                $query->where('cantidad_disponible', '<=', 0);
+            }
+        }
+
         $perPage = min(max($request->integer('per_page', 15), 1), 100);
         $variantes = $query->latest()->paginate($perPage);
 
@@ -100,6 +108,8 @@ class VarianteController extends Controller
     {
         $this->authorize('view', $variante);
 
-        return response()->json(new VarianteResource($variante), 200);
+        return response()->json([
+            'data' => new VarianteResource($variante),
+        ], 200);
     }
 }

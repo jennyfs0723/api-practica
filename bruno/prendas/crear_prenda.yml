@@ -1,34 +1,23 @@
 info:
   name: crear_prenda
   type: http
-  seq: 1
+  seq: 4
 
 http:
   method: POST
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/prendas?nombre=chaqueta&marca=H&M&tipo=cuero&precio=450000
+  url: "{{baseUrl}}/api/v1/prendas"
   headers:
     - name: Accept
       value: application/json
-  params:
-    - name: nombre
-      value: chaqueta
-      type: query
-    - name: marca
-      value: H&M
-      type: query
-    - name: tipo
-      value: cuero
-      type: query
-    - name: precio
-      value: "450000"
-      type: query
+    - name: Content-Type
+      value: application/json
   body:
     type: json
     data: |-
       {
-        "nombre": "falda",
+        "nombre": "Falda Plisada",
         "marca": "Adidas",
-        "tipo": "Blanca",
+        "tipo": "Falda",
         "precio": 180000
       }
   auth:

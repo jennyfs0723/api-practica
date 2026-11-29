@@ -5,23 +5,21 @@ info:
 
 http:
   method: POST
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/login?email=prueba@correo.com&password=12345678&device_name=Bruno%20Prod
+  url: "{{baseUrl}}/api/v1/login"
   headers:
     - name: Accept
       value: application/json
     - name: Content-Type
       value: application/json
-  params:
-    - name: email
-      value: prueba@correo.com
-      type: query
-    - name: password
-      value: "12345678"
-      type: query
-    - name: device_name
-      value: Bruno%20Prod
-      type: query
-  auth: inherit
+  body:
+    type: json
+    data: |-
+      {
+        "email": "admin@tienda.test",
+        "password": "Admin1234*",
+        "device_name": "Bruno"
+      }
+  auth: none
 
 runtime:
   scripts:

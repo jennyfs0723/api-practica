@@ -1,11 +1,14 @@
 info:
   name: me
   type: http
-  seq: 4
+  seq: 5
 
 http:
   method: GET
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/me
+  url: "{{baseUrl}}/api/v1/me"
+  headers:
+    - name: Accept
+      value: application/json
   auth:
     type: bearer
     token: "{{api_token}}"

@@ -5,7 +5,10 @@ info:
 
 http:
   method: GET
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/clima?latitud=6.1667&longitud=-75.5667
+  url: "{{baseUrl}}/api/v1/clima?latitud=6.1667&longitud=-75.5667"
+  headers:
+    - name: Accept
+      value: application/json
   params:
     - name: latitud
       value: "6.1667"

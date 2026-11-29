@@ -62,6 +62,7 @@ class OpenMeteoService
                 'data' => $clima,
             ];
         } catch (Throwable $e) {
+            report($e);
             Log::error('Error al consumir Open-Meteo (clima actual)', [
                 'servicio' => 'OpenMeteoService',
                 'latitud'  => $latitud,

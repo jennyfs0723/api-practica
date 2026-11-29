@@ -1,58 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# API Práctica — Backend Tienda de Prendas (Laravel + Sanctum)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación backend en Laravel 13 que expone una API RESTful versionada (`/api/v1`) para la gestión de prendas, variantes de inventario, resumen de indicadores e integración con servicios externos, documentada con **Scramble** y monitoreada con **Sentry** y **Better Stack**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## API
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### URL base y documentación
+- **Local (Laravel Herd):** `http://api-practica.test/api/v1`
+- **Producción (Railway):** `https://api-practica-production-298b2712.up.railway.app/api/v1`
+- **Documentación OpenAPI (Scramble):** `https://api-practica-production-298b2712.up.railway.app/docs/api#/`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Autenticación por token (Laravel Sanctum)
+La API utiliza tokens personales Bearer emitidos por Laravel Sanctum con expiración configurada a **1440 minutos (24 horas)** en `config/sanctum.php` y limpieza diaria automática mediante `sanctum:prune-expired --hours=24` en `routes/console.php`.
 
-## Learning Laravel
+1. **Obtener token:** enviar `POST /api/v1/login` con JSON:
+   ```json
+   {
+     "email": "admin@tienda.test",
+     "password": "Admin1234*",
+     "device_name": "Bruno"
+   }
+   ```
+   Si las credenciales son incorrectas responde `422 Unprocessable Content`.
+2. **Usar el token:** incluir en cada petición protegida los encabezados:
+   ```http
+   Accept: application/json
+   Authorization: Bearer <TOKEN>
+   ```
+3. **Revocar el token:** enviar `POST /api/v1/logout` con el token activo.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Roles y usuarios de prueba (`DatabaseSeeder`)
+Las policies (`PrendaPolicy` y `VariantePolicy`) restringen la creación, actualización y eliminación al rol `admin`. Un usuario con rol `user` puede consultar recursos y recibirá `403 Forbidden` al intentar modificarlos.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Rol | Correo | Contraseña | Permisos en API |
+|---|---|---|---|
+| `admin` | `admin@tienda.test` | `Admin1234*` | Lectura y escritura completa (CRUD) |
+| `user` | `cliente@tienda.test` | `Cliente1234*` | Solo lectura (`GET`), resumen y sesión |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Listado de endpoints (`/api/v1`)
 
-## Agentic Development
+| Método | Ruta | Auth / Rol | Descripción |
+|---|---|---|---|
+| `POST` | `/api/v1/login` | Pública (`throttle:login`, 5 req/min) | Inicia sesión y emite token Bearer |
+| `POST` | `/api/v1/logout` | Token Sanctum | Revoca el token actual |
+| `GET` | `/api/v1/me` | Token Sanctum | Devuelve el usuario autenticado y su rol |
+| `GET` | `/api/v1/resumen` | Token Sanctum | Indicadores clave para el dashboard móvil |
+| `GET` | `/api/v1/departamentos` | Token Sanctum | Departamentos de Colombia desde API externa |
+| `GET` | `/api/v1/clima` | Token Sanctum | Clima actual por `latitud` y `longitud` |
+| `GET` | `/api/v1/prendas` | Token Sanctum | Listado paginado con filtros (`marca`, `tipo`, `buscar`, `precio_min`, `precio_max`, `per_page`) |
+| `POST` | `/api/v1/prendas` | Token Sanctum (`admin`) | Crea una prenda |
+| `GET` | `/api/v1/prendas/{prenda}` | Token Sanctum | Muestra una prenda con sus variantes |
+| `PUT/PATCH` | `/api/v1/prendas/{prenda}` | Token Sanctum (`admin`) | Actualiza una prenda |
+| `DELETE` | `/api/v1/prendas/{prenda}` | Token Sanctum (`admin`) | Elimina una prenda |
+| `GET` | `/api/v1/variantes` | Token Sanctum | Listado paginado con filtros (`talla`, `color`, `prenda_id`, `disponible`, `per_page`) |
+| `POST` | `/api/v1/variantes` | Token Sanctum (`admin`) | Crea una variante |
+| `GET` | `/api/v1/variantes/{variante}` | Token Sanctum | Muestra una variante |
+| `GET` | `/api/v1/variantes/{variante}/disponibilidad` | Token Sanctum | Consulta disponibilidad de stock de la variante |
+| `PUT/PATCH` | `/api/v1/variantes/{variante}` | Token Sanctum (`admin`) | Actualiza una variante |
+| `DELETE` | `/api/v1/variantes/{variante}` | Token Sanctum (`admin`) | Elimina una variante |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### APIs públicas utilizadas
+Los clientes móviles no consumen servicios externos directamente; todo pasa por el backend con `Http` (`timeout(5)`, `retry(2, 200)`), caché (`Cache::remember`) y registro controlado de errores en Sentry y Better Stack (`503` si el proveedor falla):
 
-```bash
-composer require laravel/boost --dev
+1. **API Colombia** (`https://api-colombia.com/api/v1/Department`)
+   - **Servicio:** `App\Services\ApiColombiaService`
+   - **Endpoint propio:** `GET /api/v1/departamentos`
+   - **Uso:** Listado de departamentos de Colombia con caché de 12 horas.
+2. **Open-Meteo** (`https://api.open-meteo.com/v1/forecast`)
+   - **Servicio:** `App\Services\OpenMeteoService`
+   - **Endpoint propio:** `GET /api/v1/clima?latitud=...&longitud=...`
+   - **Uso:** Clima actual por coordenadas con caché de 15 minutos.
 
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Pruebas en Bruno y pruebas automatizadas
+- La colección de pruebas está en `bruno/` (incluye la carpeta `apis-publicas/`, `auth/`, `general/`, `prendas/`, `variantes/` y los entornos `Local` y `Produccion` sin tokens guardados).
+- Para ejecutar las pruebas automatizadas con Pest:
+  ```bash
+  php artisan test
+  ```

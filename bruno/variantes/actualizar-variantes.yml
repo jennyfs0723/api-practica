@@ -1,19 +1,23 @@
 info:
   name: actualizar-variantes
   type: http
-  seq: 3
+  seq: 6
 
 http:
   method: PUT
-  url: https://api-practica-production-298b2712.up.railway.app/api/v1/variantes/2
+  url: "{{baseUrl}}/api/v1/variantes/1"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
   body:
     type: json
     data: |-
       {
-        "id": "2",
-        "prenda_id": "2",
-        "talla": "s",
-        "color": "blanco",
+        "prenda": 1,
+        "talla": "S",
+        "color": "Blanco",
         "cantidad_disponible": 20
       }
   auth:
