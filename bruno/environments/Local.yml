@@ -1,0 +1,6 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: http://api-practica.test
+  - name: api_token
+    value: 13|MFgEOYAy1JCDPs2HU9evvuBc4NW776T9FfCXxf80df488f01

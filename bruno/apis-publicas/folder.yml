@@ -1,0 +1,15 @@
+info:
+  name: apis-publicas
+  type: folder
+  seq: 1
+
+request:
+  headers:
+    - name: Accept
+      value: application/json
+  auth: inherit
+  variables:
+    - name: urlColombia
+      value: https://api-colombia.com
+    - name: urlClima
+      value: https://api.open-meteo.com

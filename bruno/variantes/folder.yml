@@ -1,0 +1,10 @@
+info:
+  name: variantes
+  type: folder
+  seq: 4
+
+request:
+  headers:
+    - name: Accept
+      value: application/json
+  auth: inherit

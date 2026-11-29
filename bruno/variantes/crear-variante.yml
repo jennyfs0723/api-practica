@@ -1,0 +1,27 @@
+info:
+  name: crear-variante
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://api-practica.test/api/v1/variantes
+  body:
+    type: json
+    data: |-
+      {
+        "prenda": 4,
+        "talla": "L",
+        "color": "Negro",
+        "cantidad_disponible": 15
+      }
+  auth:
+    type: bearer
+    token: "{{api_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

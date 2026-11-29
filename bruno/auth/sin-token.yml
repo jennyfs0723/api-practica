@@ -1,0 +1,18 @@
+info:
+  name: sin-token
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://api-practica.test/api/v1/me
+  auth:
+    type: bearer
+    token: 1|N8fPGFVsG2lV1FtyA7hTT4pLfbpD9TWZPujMnZhW38ecf647
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

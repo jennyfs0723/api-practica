@@ -1,0 +1,28 @@
+info:
+  name: actualizar-variantes
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: http://api-practica.test/api/v1/variantes/2
+  body:
+    type: json
+    data: |-
+      {
+        "id": "2",
+        "prenda_id": "3",
+        "talla": "M",
+        "color": "Azul",
+        "cantidad_disponible": 20
+      }
+  auth:
+    type: bearer
+    token: "{{api_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

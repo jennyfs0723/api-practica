@@ -1,0 +1,18 @@
+info:
+  name: resumen
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://api-practica.test/api/v1/resumen
+  auth:
+    type: bearer
+    token: "{{api_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

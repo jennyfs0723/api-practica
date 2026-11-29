@@ -1,0 +1,26 @@
+info:
+  name: clima_por_coordenadas
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://api-practica.test/api/v1/clima?latitud=6.1667&longitud=-75.5667&current_weather=true
+  params:
+    - name: latitud
+      value: "6.1667"
+      type: query
+    - name: longitud
+      value: "-75.5667"
+      type: query
+    - name: current_weather
+      value: "true"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
