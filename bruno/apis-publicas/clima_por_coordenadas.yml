@@ -5,13 +5,13 @@ info:
 
 http:
   method: GET
-  url: http://api-practica.test/api/v1/clima?latitud=6.1667&longitud=-75.5667&current_weather=true
+  url: https://api.open-meteo.com/v1/forecast?latitude=6.2518&longitude=-75.5636&current_weather=true
   params:
-    - name: latitud
-      value: "6.1667"
+    - name: latitude
+      value: "6.2518"
       type: query
-    - name: longitud
-      value: "-75.5667"
+    - name: longitude
+      value: "-75.5636"
       type: query
     - name: current_weather
       value: "true"

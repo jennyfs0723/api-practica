@@ -5,10 +5,23 @@ info:
 
 http:
   method: PUT
-  url: http://api-practica.test/api/v1/prendas/2
+  url: https://api-practica-production-298b2712.up.railway.app/api/v1/prendas/2?nombre=pantalon&marca=H&tipo=cuero&precio=280000
   headers:
     - name: Accept
       value: application/json
+  params:
+    - name: nombre
+      value: pantalon
+      type: query
+    - name: marca
+      value: H
+      type: query
+    - name: tipo
+      value: cuero
+      type: query
+    - name: precio
+      value: "280000"
+      type: query
   auth:
     type: bearer
     token: "{{api_token}}"

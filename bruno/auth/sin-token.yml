@@ -5,10 +5,8 @@ info:
 
 http:
   method: GET
-  url: http://api-practica.test/api/v1/me
-  auth:
-    type: bearer
-    token: 1|N8fPGFVsG2lV1FtyA7hTT4pLfbpD9TWZPujMnZhW38ecf647
+  url: https://api-practica-production-298b2712.up.railway.app/api/v1/sin-token
+  auth: inherit
 
 settings:
   encodeUrl: true

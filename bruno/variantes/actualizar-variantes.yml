@@ -5,15 +5,15 @@ info:
 
 http:
   method: PUT
-  url: http://api-practica.test/api/v1/variantes/2
+  url: https://api-practica-production-298b2712.up.railway.app/api/v1/variantes/2
   body:
     type: json
     data: |-
       {
         "id": "2",
-        "prenda_id": "3",
-        "talla": "M",
-        "color": "Azul",
+        "prenda_id": "2",
+        "talla": "s",
+        "color": "blanco",
         "cantidad_disponible": 20
       }
   auth:

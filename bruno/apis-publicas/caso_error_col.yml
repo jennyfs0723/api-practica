@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: https://api-colombia.com/api/v1/Department/999999
+  url: https://api-colombia.com/api/v1/Department/99999
   auth: inherit
 
 settings:

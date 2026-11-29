@@ -5,23 +5,32 @@ info:
 
 http:
   method: POST
-  url: http://api-practica.test/api/v1/prendas?nombre=sudadera&marca=adidas&tipo=jgiugbj&precio=850000
+  url: https://api-practica-production-298b2712.up.railway.app/api/v1/prendas?nombre=chaqueta&marca=H&M&tipo=cuero&precio=450000
   headers:
     - name: Accept
       value: application/json
   params:
     - name: nombre
-      value: sudadera
+      value: chaqueta
       type: query
     - name: marca
-      value: adidas
+      value: H&M
       type: query
     - name: tipo
-      value: jgiugbj
+      value: cuero
       type: query
     - name: precio
-      value: "850000"
+      value: "450000"
       type: query
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "falda",
+        "marca": "Adidas",
+        "tipo": "Blanca",
+        "precio": 180000
+      }
   auth:
     type: bearer
     token: "{{api_token}}"
